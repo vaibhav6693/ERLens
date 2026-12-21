@@ -2,13 +2,32 @@
 
 A local React editor with an Express upload API and Python computer vision worker. Convert printed Chen diagrams into labeled nodes, bounding boxes and undirected edges. Inspect detections over the original image and correct OCR labels before downloading the graph.
 
+**[Live demo ↗](https://erlens-production.up.railway.app)** &nbsp; · &nbsp; [Run locally](#run-locally) &nbsp; · &nbsp; [Test runs](https://github.com/vaibhav6693/ERLens/actions/workflows/test.yml)
+
+Choose **Convert diagram** on the built-in sample. Rename Student to Learner and check the JSON tab. Six edges still point to the same node IDs.
+
 ![ERLens sample analysis](preview.jpg)
+
+## From pixels to a graph
+
+```mermaid
+flowchart TD
+    A["PNG or JPEG"] --> B["Express upload checks"]
+    B --> C["OpenCV contours and shape classification"]
+    C --> D["Mask borders and read labels with Tesseract"]
+    C --> E["Check straight connectors between symbol pairs"]
+    D --> F["Nodes and edges"]
+    E --> F
+    F --> G["Review labels and export JSON"]
+```
+
+**Read the code** · [Vision pipeline](diagram.py) · [Upload API](server.js) · [Review editor](app.jsx) · [Integration tests](api.test.js)
 
 ## Run locally
 
 Install Node.js 24, Python 3.12 and Tesseract OCR with English language data. Make sure `tesseract --version` works in the same terminal. On Ubuntu use `sudo apt install tesseract-ocr`. On Windows add the Tesseract installation directory to PATH.
 
-1. Create an environment with `python -m venv .venv`. Activate with `.venv\\Scripts\\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on Linux/macOS.
+1. Create an environment with `python -m venv .venv`. Activate with `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on Linux/macOS.
 2. Run `python -m pip install -r requirements.txt` and `npm ci`. If necessary set PYTHON in .env to the absolute path of the environment's Python executable.
 3. Run `npm start` and visit http://127.0.0.1:4103. Run `npm test` to exercise upload, OCR, graph extraction and invalid input handling.
 
