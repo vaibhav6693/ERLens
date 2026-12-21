@@ -28,3 +28,7 @@ Each node has an id, kind, label and box in [left, top, width, height] pixels. E
 OpenCV uses Otsu thresholding and contour hierarchy to find closed interiors. Polygon corners and area relative to the bounding box distinguish rectangles, ellipses and diamonds. An eroded mask excludes the border before Tesseract reads each label. For each compatible pair, the worker computes boundary intersections and checks ink coverage along a straight segment. The pair search scales quadratically with symbol count.
 
 Designed for printed dark outlines on white, horizontal English labels and straight center-aligned connectors. Crossings, elbows, skew, handwriting and crow's-foot tables can produce missing or incorrect detections. No cardinality inference. Check edges manually against the input. The sample is a regression fixture, not an accuracy benchmark. Limits include 5 MB, 12 megapixels, 32 symbols, two concurrent workers and a 30-second worker timeout.
+
+## Hosted demo
+
+The Docker image includes English OCR and the Python worker. Use non-sensitive diagrams. Try the built-in sample first.
